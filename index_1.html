@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manoj V | Aspiring Software Engineer & Full Stack Developer</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Portfolio of Manoj V, B.Tech Computer Science 3rd-year student at Takshashila University (CGPA 9.1). Aspiring Software Engineer specializing in Python, Full Stack Development, Cloud & AI.">
+    <meta name="keywords" content="Manoj V, Software Engineer, Full Stack Developer, Takshashila University, Portfolio, B.Tech CSE, Python, Web Development, AWS, Generative AI">
+    <meta name="author" content="Manoj V">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Manoj V | Aspiring Software Engineer & Full Stack Developer">
+    <meta property="og:description" content="Explore Manoj V's engineering projects, technical skills, and academic achievements.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Three.js for 3D Graphics -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        // Fallback if Three.js fails to load
+        if (typeof THREE === 'undefined') {
+            console.warn('Three.js failed to load from CDN. 3D effects will be disabled.');
+            window.THREE_LOADED = false;
+        } else {
+            window.THREE_LOADED = true;
+        }
+    </script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- AI-Data Analyst & Data Science section styles -->
+    <style>
+        .ai-data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.75rem;
+            margin-top: 2.5rem;
+        }
+
+        .ai-data-card {
+            display: flex;
+            flex-direction: column;
+            gap: 1.1rem;
+            padding: 1.75rem;
+            border-radius: var(--radius-lg, 16px);
+            background: var(--card-bg, rgba(255, 255, 255, 0.03));
+            border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .ai-data-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent-cyan, #06B6D4);
+            box-shadow: 0 12px 30px rgba(6, 182, 212, 0.15);
+        }
+
+        .ai-data-card-icon {
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            font-size: 1.4rem;
+            color: var(--accent-cyan, #06B6D4);
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(6, 182, 212, 0.15));
+        }
+
+        .ai-data-card-info h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+            color: var(--text-primary, #f5f5f7);
+            line-height: 1.4;
+        }
+
+        .ai-data-card-info .issuer {
+            font-size: 0.85rem;
+            color: var(--text-secondary, #a1a1aa);
+        }
+
+        .cert-view-btn {
+            margin-top: auto;
+            align-self: flex-start;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.55rem 1.2rem;
+            border-radius: 999px;
+            border: 1px solid var(--accent-cyan, #06B6D4);
+            background: transparent;
+            color: var(--accent-cyan, #06B6D4);
+            font-size: 0.85rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+        }
+
+        .cert-view-btn:hover {
+            background: var(--accent-cyan, #06B6D4);
+            color: #0a0a0f;
+            transform: translateY(-2px);
+        }
+
+        /* Certificate Modal */
+        .cert-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            padding: 1.5rem;
+        }
+
+        .cert-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .cert-modal-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(5, 5, 10, 0.85);
+            backdrop-filter: blur(6px);
+        }
+
+        .cert-modal-content {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 780px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: var(--bg-secondary, #12121a);
+            border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+            border-radius: var(--radius-lg, 16px);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            transform: scale(0.92);
+            transition: transform 0.3s ease;
+        }
+
+        .cert-modal.active .cert-modal-content {
+            transform: scale(1);
+        }
+
+        .cert-modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
+            background: var(--card-bg, rgba(255, 255, 255, 0.05));
+            color: var(--text-primary, #f5f5f7);
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.25s ease, transform 0.2s ease;
+        }
+
+        .cert-modal-close:hover {
+            background: var(--accent-cyan, #06B6D4);
+            color: #0a0a0f;
+            transform: rotate(90deg);
+        }
+
+        .cert-modal-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-primary, #f5f5f7);
+            padding-right: 2.5rem;
+        }
+
+        .cert-modal-body {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .cert-modal-body img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .cert-modal-download {
+            align-self: flex-start;
+        }
+
+        @media (max-width: 600px) {
+            .cert-modal-content {
+                padding: 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body class="dark-theme">
+
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress" id="scroll-progress"></div>
+
+    <!-- Canvas Particle Background -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Three.js 3D Hero Canvas -->
+    <canvas id="three-hero-canvas"></canvas>
+    
+    <!-- Fallback message if Three.js fails -->
+    <div id="threejs-fallback" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); color: var(--text-secondary); font-size: 0.9rem; z-index: -2;">
+        <i class="fa-solid fa-cube"></i> 3D effects unavailable
+    </div>
+
+    <!-- Ambient Blur Blobs -->
+    <div class="blob-container">
+        <div class="blob blob-purple"></div>
+        <div class="blob blob-cyan"></div>
+        <div class="blob blob-blue"></div>
+    </div>
+
+    <!-- Aurora Borealis Background -->
+    <div class="aurora-container">
+        <div class="aurora"></div>
+        <div class="aurora aurora-2"></div>
+    </div>
+
+    <!-- Grid Pattern Overlay -->
+    <div class="grid-pattern"></div>
+
+    <!-- Floating 3D Geometric Shapes -->
+    <div class="geo-shapes-container">
+        <!-- 3D Cube 1 -->
+        <div class="geo-shape geo-cube geo-cube-1">
+            <div class="face"></div>
+            <div class="face"></div>
+            <div class="face"></div>
+            <div class="face"></div>
+            <div class="face"></div>
+            <div class="face"></div>
+        </div>
+        <!-- 3D Cube 2 -->
+        <div class="geo-shape geo-cube geo-cube-2">
+            <div class="face"></div>
+            <div class="face"></div>
+            <div class="face"></div>
+            <div class="face"></div>
+            <div class="face"></div>
+            <div class="face"></div>
+        </div>
+        <!-- Small 3D Cube 3 -->
+        <div class="geo-shape geo-cube geo-cube-3">
+            <div class="face"></div>
+            <div class="face"></div>
+            <div class="face"></div>
+            <div class="face"></div>
+            <div class="face"></div>
+            <div class="face"></div>
+        </div>
+        <!-- 3D Diamond 1 -->
+        <div class="geo-shape geo-diamond geo-diamond-1">
+            <div class="geo-diamond-shape">
+                <div class="tri tri-top"></div>
+                <div class="tri tri-top"></div>
+                <div class="tri tri-top"></div>
+                <div class="tri tri-top"></div>
+            </div>
+        </div>
+        <!-- 3D Diamond 2 -->
+        <div class="geo-shape geo-diamond geo-diamond-2">
+            <div class="geo-diamond-shape">
+                <div class="tri tri-top"></div>
+                <div class="tri tri-top"></div>
+                <div class="tri tri-top"></div>
+                <div class="tri tri-top"></div>
+            </div>
+        </div>
+        <!-- 3D Rings -->
+        <div class="geo-shape geo-ring geo-ring-1"></div>
+        <div class="geo-shape geo-ring geo-ring-2"></div>
+    </div>
+
+    <!-- Cursor Glow Follower -->
+    <div class="cursor-glow" id="cursor-glow"></div>
+
+    <!-- Cursor Trail Canvas -->
+    <canvas id="cursor-trail-canvas"></canvas>
+
+    <!-- PREMIUM LOADING SCREEN -->
+    <div id="preloader">
+        <div class="preloader-content">
+            <!-- MV Animated Logo -->
+            <div class="mv-logo-container">
+                <svg class="mv-logo-svg" viewBox="0 0 100 100" width="120" height="120">
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#06B6D4" />
+                            <stop offset="100%" stop-color="#3B82F6" />
+                        </linearGradient>
+                        <filter id="glow">
+                            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                            <feMerge>
+                                <feMergeNode in="coloredBlur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    <!-- Outer Hexagon -->
+                    <polygon points="50,5 90,25 90,75 50,95 10,75 10,25" fill="none" stroke="url(#logoGrad)" stroke-width="4" filter="url(#glow)" stroke-dasharray="300" stroke-dashoffset="300" class="hex-path"></polygon>
+                    <!-- Letter M -->
+                    <path d="M25,65 L25,35 L42,52 L50,44 L58,52 L75,35 L75,65" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="m-path"></path>
+                    <!-- Letter V overlay/accent (Futuristic slash) -->
+                    <path d="M35,68 L50,83 L65,68" fill="none" stroke="url(#logoGrad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)" class="v-path"></path>
+                </svg>
+            </div>
+            <div class="loading-bar-wrapper">
+                <div class="loading-bar"></div>
+            </div>
+            <span class="loading-text">INITIALIZING CORE SYSTEMS...</span>
+        </div>
+    </div>
+
+    <!-- GLASSMORPHISM NAVBAR -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="#hero" class="brand-logo">
+                <svg viewBox="0 0 100 100" width="40" height="40">
+                    <polygon points="50,5 90,25 90,75 50,95 10,75 10,25" fill="none" stroke="#06B6D4" stroke-width="5"></polygon>
+                    <path d="M30,60 L30,40 L45,52 L50,47 L55,52 L70,40 L70,60" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M40,65 L50,75 L60,65" fill="none" stroke="#06B6D4" stroke-width="6" stroke-linecap="round"></path>
+                </svg>
+                <span class="logo-text">MANOJ<span class="accent-dot">.</span>V</span>
+            </a>
+            
+            <nav class="navbar">
+                <a href="#about" class="nav-link">About</a>
+                <a href="#vision" class="nav-link">Vision</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#education" class="nav-link">Education</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#certifications" class="nav-link">Certifications</a>
+                <a href="#ai-data" class="nav-link">AI &amp; Data</a>
+                <a href="#experience" class="nav-link">Experiences</a>
+                <a href="#achievements" class="nav-link">Achievements</a>
+                <a href="#contact" class="nav-link nav-btn">Contact Me</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle-btn" aria-label="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="mobile-menu-btn" aria-label="Toggle Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU DRAWER -->
+    <div class="mobile-menu">
+        <a href="#about" class="mobile-link">About</a>
+        <a href="#vision" class="mobile-link">Vision</a>
+        <a href="#skills" class="mobile-link">Skills</a>
+        <a href="#education" class="mobile-link">Education</a>
+        <a href="#projects" class="mobile-link">Projects</a>
+        <a href="#certifications" class="mobile-link">Certifications</a>
+        <a href="#ai-data" class="mobile-link">AI &amp; Data</a>
+        <a href="#experience" class="mobile-link">Experiences</a>
+        <a href="#achievements" class="mobile-link">Achievements</a>
+        <a href="#contact" class="mobile-link mobile-btn">Contact Me</a>
+    </div>
+
+    <main class="main-content">
+        <!-- 1. HERO SECTION -->
+        <section id="hero" class="hero-section">
+            <div class="hero-glow-1"></div>
+            <div class="hero-glow-2"></div>
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <div class="hero-badge reveal-item">
+                        <span class="badge-icon"><i class="fa-solid fa-code"></i></span>
+                        <span class="badge-text">Software Engineer Aspirant</span>
+                    </div>
+                    <h1 class="hero-title reveal-item">
+                        Hi, I am <span class="gradient-text">MANOJ V</span>
+                    </h1>
+                    <h2 class="hero-subtitle reveal-item">
+                        I am an <span id="typing-text" class="accent-text"></span><span class="cursor">|</span>
+                    </h2>
+                    <p class="hero-description reveal-item">
+                        Building modern web applications, solving real-world problems, and continuously learning new technologies. Committed to engineering high-quality digital solutions.
+                    </p>
+                    <div class="hero-actions reveal-item">
+                        <a href="#projects" class="btn btn-primary"><i class="fa-solid fa-rocket"></i> View Projects</a>
+                        <a href="#contact" class="btn btn-outline"><i class="fa-solid fa-envelope"></i> Contact Me</a>
+                        <a href="#" class="btn btn-text resume-btn"><i class="fa-solid fa-file-pdf"></i> Download Resume</a>
+                    </div>
+                    <div class="hero-socials reveal-item">
+                        <a href="https://github.com/vmanoj1327" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                        <a href="https://linkedin.com/in/manoj-v-bbb94432b" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="mailto:vmanoj1327@gmail.com" class="social-icon" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Futuristic Personal Branding Illustration (No Stock Photos) -->
+                <div class="hero-visual reveal-item">
+                    <div class="branding-element tilt-target">
+                        <div class="core-globe">
+                            <div class="orbit orbit-1"></div>
+                            <div class="orbit orbit-2"></div>
+                            <div class="orbit orbit-3"></div>
+                            <div class="floating-tech tech-py"><i class="fa-brands fa-python"></i></div>
+                            <div class="floating-tech tech-js"><i class="fa-brands fa-js"></i></div>
+                            <div class="floating-tech tech-code"><i class="fa-solid fa-terminal"></i></div>
+                            <div class="floating-tech tech-db"><i class="fa-solid fa-database"></i></div>
+                        </div>
+                        <div class="card-glass-decorator">
+                            <div class="decorator-top">
+                                <span class="circle-red"></span>
+                                <span class="circle-yellow"></span>
+                                <span class="circle-green"></span>
+                            </div>
+                            <div class="decorator-content">
+                                <span class="code-line"><span class="c-blue">const</span> student = {</span>
+                                <span class="code-line indent"><span class="c-green">name</span>: <span class="c-orange">"Manoj V"</span>,</span>
+                                <span class="code-line indent"><span class="c-green">role</span>: <span class="c-orange">"Aspiring SWE"</span>,</span>
+                                <span class="code-line indent"><span class="c-green">year</span>: <span class="c-orange">"3rd Year B.Tech"</span>,</span>
+                                <span class="code-line indent"><span class="c-green">cgpa</span>: <span class="c-cyan">9.1</span>,</span>
+                                <span class="code-line indent"><span class="c-green">focus</span>: [<span class="c-orange">"FullStack"</span>, <span class="c-orange">"Cloud"</span>]</span>
+                                <span class="code-line">};</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-indicator-wrapper">
+                <a href="#about" class="scroll-indicator" aria-label="Scroll Down">
+                    <span class="mouse-wheel"></span>
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. ABOUT ME SECTION -->
+        <section id="about" class="about-section section-padding">
+            <div class="container">
+                <div class="section-header reveal-item">
+                    <span class="sub-title">My Story</span>
+                    <h2 class="section-title">About Me</h2>
+                    <div class="title-bar"></div>
+                </div>
+                
+                <div class="about-grid">
+                    <div class="about-info-col reveal-item">
+                        <h3 class="about-intro-title">Who is <span class="gradient-text">Manoj V</span>?</h3>
+                        <p class="about-text">
+                            I am a highly motivated Computer Science & Engineering <strong>3rd-year undergraduate</strong> student at <strong>Takshashila University</strong> with a stellar academic record of <strong>CGPA 9.1/10</strong>. My core professional objective is to become an impactful Software Engineer, building responsive, scalable, and secure systems.
+                        </p>
+                        <p class="about-text">
+                            My technical journey features engineering full stack platforms like <em>Nano-Builds</em>, developing smart agriculture platforms like <em>NanoAgri</em>, and building AI-driven solutions like <em>Nano-Career Solution</em>. In high school, I specialized in the <strong>Bio-Maths stream</strong>, which trained me in meticulous logical deduction, statistics, and scientific methods before I chose to pursue Computer Science in college.
+                        </p>
+                        <p class="about-text">
+                            Beyond standard coursework, I run active cloud certifications and virtual cybersecurity simulations. Serving as the <strong>Class Representative (CR)</strong>, I bridge communication between students and faculty, demonstrating excellent teamwork, leadership, and organization skills under pressure.
+                        </p>
+                    </div>
+                    
+                    <div class="about-stats-col reveal-item">
+                        <div class="stats-card">
+                            <div class="stat-box tilt-target">
+                                <div class="stat-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                                <h3 class="stat-number" data-target="9.1">0</h3>
+                                <span class="stat-label">CGPA / 10</span>
+                            </div>
+                            <div class="stat-box tilt-target">
+                                <div class="stat-icon"><i class="fa-solid fa-cubes"></i></div>
+                                <h3 class="stat-number" data-target="5">0</h3>
+                                <span class="stat-label">Projects Built</span>
+                            </div>
+                            <div class="stat-box tilt-target">
+                                <div class="stat-icon"><i class="fa-solid fa-award"></i></div>
+                                <h3 class="stat-number" data-target="9">0</h3>
+                                <span class="stat-label">Certifications</span>
+                            </div>
+                            <div class="stat-box tilt-target">
+                                <div class="stat-icon"><i class="fa-solid fa-trophy"></i></div>
+                                <h3 class="stat-number" data-target="4">0</h3>
+                                <span class="stat-label">Achievements</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. CAREER VISION SECTION -->
+        <section id="vision" class="vision-section section-padding">
+            <div class="container">
+                <div class="section-header reveal-item">
+                    <span class="sub-title">Roadmap to Success</span>
+                    <h2 class="section-title">My Career Vision</h2>
+                    <div class="title-bar"></div>
+                </div>
+                
+                <div class="vision-intro reveal-item">
+                    <p class="vision-statement">
+                        "My goal is to become a highly skilled Software Engineer and Full Stack Developer who builds scalable, user-friendly, and impactful applications. I am passionate about frontend development, modern web technologies, problem-solving, and continuous learning. I aspire to contribute to innovative technology companies while creating solutions that make a meaningful impact."
+                    </p>
+                </div>
+                
+                <div class="vision-roadmap">
+                    <!-- Step 1 -->
+                    <div class="roadmap-card tilt-target reveal-item">
+                        <div class="roadmap-badge">2026</div>
+                        <div class="roadmap-icon"><i class="fa-solid fa-brain"></i></div>
+                        <h3 class="roadmap-title">Skill Amplification</h3>
+                        <p class="roadmap-desc">Strengthen core programming (Python, C) & frontend fundamentals while mastering Data Structures & Algorithms.</p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="roadmap-card tilt-target reveal-item">
+                        <div class="roadmap-badge">2027</div>
+                        <div class="roadmap-icon"><i class="fa-solid fa-code-branch"></i></div>
+                        <h3 class="roadmap-title">Advanced Building</h3>
+                        <p class="roadmap-desc">Build production-grade full stack applications, contribute to open-source codebases, and deep-dive into cloud architectures.</p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="roadmap-card tilt-target reveal-item">
+                        <div class="roadmap-badge">2028</div>
+                        <div class="roadmap-icon"><i class="fa-solid fa-briefcase"></i></div>
+                        <h3 class="roadmap-title">Career Launch</h3>
+                        <p class="roadmap-desc">Secure a high-impact Software Engineer / Full Stack Developer role to build enterprise-scale solutions.</p>
+                    </div>
+                    <!-- Step 4 -->
+                    <div class="roadmap-card tilt-target reveal-item">
+                        <div class="roadmap-badge">Future</div>
+                        <div class="roadmap-icon"><i class="fa-solid fa-crown"></i></div>
+                        <h3 class="roadmap-title">Tech Leadership</h3>
+                        <p class="roadmap-desc">Evolve into a Senior Software Engineer and Technology Leader, mentoring teams and architecting complex systems.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. TECHNICAL SKILLS & CURRENTLY LEARNING -->
+        <section id="skills" class="skills-section section-padding">
+            <div class="container">
+                <div class="section-header reveal-item">
+                    <span class="sub-title">Expertise</span>
+                    <h2 class="section-title">Technical Skills</h2>
+                    <div class="title-bar"></div>
+                </div>
+                
+                <div class="skills-container">
+                    <div class="skills-grid">
+                        <!-- Languages -->
+                        <div class="skill-category tilt-target reveal-item">
+                            <h3 class="category-title"><i class="fa-solid fa-terminal"></i> Languages</h3>
+                            <div class="skill-list">
+                                <div class="skill-item">
+                                    <div class="skill-info">
+                                        <span>Python</span>
+                                        <span>85%</span>
+                                    </div>
+                                    <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 85%"></div></div>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="skill-info">
+                                        <span>C Programming</span>
+                                        <span>80%</span>
+                                    </div>
+                                    <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 80%"></div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Frontend Web -->
+                        <div class="skill-category tilt-target reveal-item">
+                            <h3 class="category-title"><i class="fa-solid fa-laptop-code"></i> Frontend Web</h3>
+                            <div class="skill-list">
+                                <div class="skill-item">
+                                    <div class="skill-info">
+                                        <span>HTML5 & CSS3</span>
+                                        <span>90%</span>
+                                    </div>
+                                    <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 90%"></div></div>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="skill-info">
+                                        <span>JavaScript (ES6+)</span>
+                                        <span>85%</span>
+                                    </div>
+                                    <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 85%"></div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Database -->
+                        <div class="skill-category tilt-target reveal-item">
+                            <h3 class="category-title"><i class="fa-solid fa-database"></i> Database</h3>
+                            <div class="skill-list">
+                                <div class="skill-item">
+                                    <div class="skill-info">
+                                        <span>MySQL</span>
+                                        <span>75%</span>
+                                    </div>
+                                    <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 75%"></div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cloud & AI -->
+                        <div class="skill-category tilt-target reveal-item">
+                            <h3 class="category-title"><i class="fa-solid fa-cloud"></i> Cloud & AI</h3>
+                            <div class="skill-list">
+                                <div class="skill-item">
+                                    <div class="skill-info">
+                                        <span>AWS Cloud Fundamentals</span>
+                                        <span>80%</span>
+                                    </div>
+                                    <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 80%"></div></div>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="skill-info">
+                                        <span>Google Cloud Fundamentals</span>
+                                        <span>75%</span>
+                                    </div>
+                                    <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 75%"></div></div>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="skill-info">
+                                        <span>Generative AI (LLMs, Prompts)</span>
+                                        <span>80%</span>
+                                    </div>
+                                    <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 80%"></div></div>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="skill-info">
+                                        <span>Cybersecurity Fundamentals</span>
+                                        <span>75%</span>
+                                    </div>
+                                    <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 75%"></div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Core CS -->
+                        <div class="skill-category tilt-target reveal-item">
+                            <h3 class="category-title"><i class="fa-solid fa-microchip"></i> Core CS Concepts</h3>
+                            <div class="skill-list">
+                                <div class="skill-item">
+                                    <div class="skill-info">
+                                        <span>Data Structures & Algorithms</span>
+                                        <span>80%</span>
+                                    </div>
+                                    <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 80%"></div></div>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="skill-info">
+                                        <span>Object-Oriented Programming (OOP)</span>
+                                        <span>85%</span>
+                                    </div>
+                                    <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 85%"></div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tools & Platforms -->
+                        <div class="skill-category tilt-target reveal-item">
+                            <h3 class="category-title"><i class="fa-solid fa-screwdriver-wrench"></i> Tools & Platforms</h3>
+                            <div class="skill-list">
+                                <div class="skill-item">
+                                    <div class="skill-info">
+                                        <span>Git & GitHub</span>
+                                        <span>85%</span>
+                                    </div>
+                                    <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 85%"></div></div>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="skill-info">
+                                        <span>VS Code</span>
+                                        <span>90%</span>
+                                    </div>
+                                    <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 90%"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CURRENTLY LEARNING SECTION -->
+                    <div class="learning-subsection">
+                        <h3 class="subsection-title reveal-item"><i class="fa-solid fa-spinner fa-spin-pulse"></i> Currently Learning</h3>
+                        <div class="learning-grid">
+                            <div class="learning-card tilt-target reveal-item">
+                                <div class="learning-card-glow"></div>
+                                <div class="learning-icon"><i class="fa-brands fa-python"></i></div>
+                                <h4>Python Development</h4>
+                                <p>Deepening knowledge of asynchronous programming, server-side frameworks (Django/FastAPI), and data analysis modules.</p>
+                            </div>
+                            <div class="learning-card tilt-target reveal-item">
+                                <div class="learning-card-glow"></div>
+                                <div class="learning-icon"><i class="fa-solid fa-code"></i></div>
+                                <h4>Data Structures & Algorithms</h4>
+                                <p>Optimizing space/time complexities, mastering graph and tree operations, and refining competitive programming skills.</p>
+                            </div>
+                            <div class="learning-card tilt-target reveal-item">
+                                <div class="learning-card-glow"></div>
+                                <div class="learning-icon"><i class="fa-solid fa-network-wired"></i></div>
+                                <h4>Full Stack Development</h4>
+                                <p>Structuring database backends (NodeJS, Express, MySQL) and linking them seamlessly with dynamic client wrappers.</p>
+                            </div>
+                            <div class="learning-card tilt-target reveal-item">
+                                <div class="learning-card-glow"></div>
+                                <div class="learning-icon"><i class="fa-solid fa-cloud-sun"></i></div>
+                                <h4>Cloud Computing</h4>
+                                <p>Exploring infrastructure deployments, severless integrations, microservices hosting, and cloud security features on AWS/GCP.</p>
+                            </div>
+                            <div class="learning-card tilt-target reveal-item">
+                                <div class="learning-card-glow"></div>
+                                <div class="learning-icon"><i class="fa-solid fa-cubes"></i></div>
+                                <h4>Modern Web Development</h4>
+                                <p>Mastering advanced responsive design grids, interaction modules, performance enhancements, and component scaling.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. EDUCATION TIMELINE -->
+        <section id="education" class="education-section section-padding">
+            <div class="container">
+                <div class="section-header reveal-item">
+                    <span class="sub-title">Academic Path</span>
+                    <h2 class="section-title">Education</h2>
+                    <div class="title-bar"></div>
+                </div>
+                
+                <div class="timeline-container">
+                    <div class="timeline-line"></div>
+                    
+                    <!-- Item 1: B.Tech -->
+                    <div class="timeline-item reveal-item">
+                        <div class="timeline-marker"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <div class="timeline-content tilt-target">
+                            <span class="timeline-date">2024 - 2028 (Expected)</span>
+                            <div class="timeline-header">
+                                <h3>B.Tech in Computer Science and Engineering (3rd Year)</h3>
+                                <span class="badge badge-success">CGPA: 9.1 / 10</span>
+                            </div>
+                            <h4 class="institution">Takshashila University</h4>
+                            <p class="timeline-desc">Engaging in software engineering architectures, algorithmic complexities, advanced databases, and cloud engineering modules. Active Class Representative leading collaborative student events.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 2: HSC -->
+                    <div class="timeline-item reveal-item">
+                        <div class="timeline-marker"><i class="fa-solid fa-school"></i></div>
+                        <div class="timeline-content tilt-target">
+                            <span class="timeline-date">Completed 2024</span>
+                            <div class="timeline-header">
+                                <h3>Higher Secondary Certificate (HSC)</h3>
+                                <span class="badge badge-accent">82.6%</span>
+                            </div>
+                            <h4 class="institution">Sri Venkateswara Matriculation Higher Secondary School, Vandavasi</h4>
+                            <p class="timeline-desc">Completed curriculum in the <strong>Bio-Maths stream</strong> (Physics, Chemistry, Biology, Mathematics). Cultivated rigorous quantitative skills and analytical scientific approaches.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 3: SSLC -->
+                    <div class="timeline-item reveal-item">
+                        <div class="timeline-marker"><i class="fa-solid fa-award"></i></div>
+                        <div class="timeline-content tilt-target">
+                            <span class="timeline-date">Completed 2022</span>
+                            <div class="timeline-header">
+                                <h3>Secondary School Leaving Certificate (SSLC)</h3>
+                                <span class="badge badge-accent">76%</span>
+                            </div>
+                            <h4 class="institution">Sri Venkateswara Matriculation Higher Secondary School, Vandavasi</h4>
+                            <p class="timeline-desc">Acquired foundational education in basic sciences, mathematics, and writing formats.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. FEATURED PROJECTS -->
+        <section id="projects" class="projects-section section-padding">
+            <div class="container">
+                <div class="section-header reveal-item">
+                    <span class="sub-title">Portfolio Showcase</span>
+                    <h2 class="section-title">Featured Projects</h2>
+                    <div class="title-bar"></div>
+                </div>
+                
+                <div class="projects-grid">
+                    <!-- Project 1: NanoAgri -->
+                    <div class="project-card tilt-target reveal-item">
+                        <div class="project-img-wrapper">
+                            <div class="project-illustration illustration-agri">
+                                <div class="leaf-glow"></div>
+                                <div class="scan-line"></div>
+                                <i class="fa-solid fa-seedling"></i>
+                            </div>
+                            <span class="project-badge bg-complete">Completed</span>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-tech">HTML5, CSS3, JS, DB</span>
+                            <h3 class="project-title">NanoAgri</h3>
+                            <p class="project-desc">A comprehensive smart agriculture platform integrating crop calendars, soil analysis, and marketplace modules for farmers and students.</p>
+                            <div class="project-features">
+                                <ul>
+                                    <li><i class="fa-solid fa-circle-check"></i> Crop Calendar & Soil Health</li>
+                                    <li><i class="fa-solid fa-circle-check"></i> Organic Guide & Marketplace</li>
+                                    <li><i class="fa-solid fa-circle-check"></i> AI Assistance & Drone Monitoring</li>
+                                </ul>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/vmanoj1327" target="_blank" rel="noopener noreferrer" class="link-btn" aria-label="GitHub Repository"><i class="fa-brands fa-github"></i> Repository</a>
+                                <span class="project-date">Nov 2025 – May 2026</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2: Nano-Career Solution -->
+                    <div class="project-card tilt-target reveal-item">
+                        <div class="project-img-wrapper">
+                            <!-- Custom CSS Illustration, No stock image -->
+                            <div class="project-illustration illustration-ats">
+                                <div class="chart-donut"></div>
+                                <div class="scan-bar"></div>
+                                <i class="fa-solid fa-file-invoice"></i>
+                            </div>
+                            <span class="project-badge bg-active">Active</span>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-tech">Python</span>
+                            <h3 class="project-title">Nano-Career Solution</h3>
+                            <p class="project-desc">AI-Driven Career & Resume Analysis Platform evaluating resume performance metrics matching core career positions.</p>
+                            <div class="project-features">
+                                <ul>
+                                    <li><i class="fa-solid fa-circle-check"></i> ATS Resume Scoring Logic</li>
+                                    <li><i class="fa-solid fa-circle-check"></i> Career Recommendation Engine</li>
+                                    <li><i class="fa-solid fa-circle-check"></i> Company Matching System</li>
+                                </ul>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/vmanoj1327" target="_blank" rel="noopener noreferrer" class="link-btn" aria-label="GitHub Repository"><i class="fa-brands fa-github"></i> Repository</a>
+                                <span class="project-date">2026</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3: Nano-Builds -->
+                    <div class="project-card tilt-target reveal-item">
+                        <div class="project-img-wrapper">
+                            <div class="project-illustration illustration-builds">
+                                <div class="house-skeleton">
+                                    <div class="wall"></div>
+                                    <div class="roof"></div>
+                                </div>
+                                <i class="fa-solid fa-screwdriver-wrench"></i>
+                            </div>
+                            <span class="project-badge bg-complete">Completed</span>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-tech">HTML5, CSS3, JS</span>
+                            <h3 class="project-title">Nano-Builds</h3>
+                            <p class="project-desc">Service-listing platform linking custom home builders and professional engineers with client construction requirements.</p>
+                            <div class="project-features">
+                                <ul>
+                                    <li><i class="fa-solid fa-circle-check"></i> Service Listing Directories</li>
+                                    <li><i class="fa-solid fa-circle-check"></i> Responsive Mobile Layouts</li>
+                                    <li><i class="fa-solid fa-circle-check"></i> Intuitive Interactive Navigation</li>
+                                </ul>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/vmanoj1327" target="_blank" rel="noopener noreferrer" class="link-btn" aria-label="GitHub Repository"><i class="fa-brands fa-github"></i> Repository</a>
+                                <span class="project-date">2026</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 4: Career Guidance Website -->
+                    <div class="project-card tilt-target reveal-item">
+                        <div class="project-img-wrapper">
+                            <div class="project-illustration illustration-guidance">
+                                <div class="compass-ring"></div>
+                                <i class="fa-solid fa-compass"></i>
+                            </div>
+                            <span class="project-badge bg-complete">Completed</span>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-tech">HTML5, CSS3, JS</span>
+                            <h3 class="project-title">Career Guidance Website</h3>
+                            <p class="project-desc">A fully responsive educational web platform directing students through various secondary, undergraduate, and job pathways.</p>
+                            <div class="project-features">
+                                <ul>
+                                    <li><i class="fa-solid fa-circle-check"></i> Interactive Pathway Explorer</li>
+                                    <li><i class="fa-solid fa-circle-check"></i> Modular Content Layouts</li>
+                                    <li><i class="fa-solid fa-circle-check"></i> Fast Content Filtering</li>
+                                </ul>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/vmanoj1327" target="_blank" rel="noopener noreferrer" class="link-btn" aria-label="GitHub Repository"><i class="fa-brands fa-github"></i> Repository</a>
+                                <span class="project-date">2025</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 5: CR Duties Web App -->
+                    <div class="project-card tilt-target reveal-item">
+                        <div class="project-img-wrapper">
+                            <div class="project-illustration illustration-cr">
+                                <div class="dashboard-widgets">
+                                    <div class="widget-row"></div>
+                                    <div class="widget-row"></div>
+                                </div>
+                                <i class="fa-solid fa-clipboard-list"></i>
+                            </div>
+                            <span class="project-badge bg-complete">Completed</span>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-tech">HTML5, CSS3, JS</span>
+                            <h3 class="project-title">CR Duties Web Application</h3>
+                            <p class="project-desc">Academic hub enabling seamless coordination and student info sharing for Class Representatives and teaching staff.</p>
+                            <div class="project-features">
+                                <ul>
+                                    <li><i class="fa-solid fa-circle-check"></i> Communication Channels</li>
+                                    <li><i class="fa-solid fa-circle-check"></i> Information Management Grids</li>
+                                    <li><i class="fa-solid fa-circle-check"></i> Task Status Tracking</li>
+                                </ul>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/vmanoj1327" target="_blank" rel="noopener noreferrer" class="link-btn" aria-label="GitHub Repository"><i class="fa-brands fa-github"></i> Repository</a>
+                                <span class="project-date">2025</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. CERTIFICATIONS -->
+        <section id="certifications" class="certifications-section section-padding">
+            <div class="container">
+                <div class="section-header reveal-item">
+                    <span class="sub-title">Credentials</span>
+                    <h2 class="section-title">Certifications</h2>
+                    <div class="title-bar"></div>
+                </div>
+                
+                <div class="certifications-grid">
+                    <!-- Cert 1: Cybersecurity Analyst Tata -->
+                    <div class="cert-card tilt-target reveal-item">
+                        <div class="cert-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div class="cert-info">
+                            <h3>Cybersecurity Analyst Job Simulation</h3>
+                            <span class="issuer">Tata – Forage (June 2026)</span>
+                        </div>
+                    </div>
+
+                    <!-- Cert 2: Deloitte Cyber -->
+                    <div class="cert-card tilt-target reveal-item">
+                        <div class="cert-icon"><i class="fa-solid fa-fingerprint"></i></div>
+                        <div class="cert-info">
+                            <h3>Deloitte Australia Cyber Job Simulation</h3>
+                            <span class="issuer">Deloitte – Forage (June 2026)</span>
+                        </div>
+                    </div>
+
+                    <!-- Cert 3: AWS -->
+                    <div class="cert-card tilt-target reveal-item">
+                        <div class="cert-icon"><i class="fa-brands fa-aws"></i></div>
+                        <div class="cert-info">
+                            <h3>AWS Cloud Fundamentals Certification</h3>
+                            <span class="issuer">Simplilearn</span>
+                        </div>
+                    </div>
+
+                    <!-- Cert 4: Google Cloud AI -->
+                    <div class="cert-card tilt-target reveal-item">
+                        <div class="cert-icon"><i class="fa-brands fa-google"></i></div>
+                        <div class="cert-info">
+                            <h3>Generative AI in Google Cloud</h3>
+                            <span class="issuer">Simplilearn</span>
+                        </div>
+                    </div>
+
+                    <!-- Cert 5: Front-End Development -->
+                    <div class="cert-card tilt-target reveal-item">
+                        <div class="cert-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                        <div class="cert-info">
+                            <h3>Front-End Development Certification</h3>
+                            <span class="issuer">Professional Certificate</span>
+                        </div>
+                    </div>
+
+                    <!-- Cert 6: DCA -->
+                    <div class="cert-card tilt-target reveal-item">
+                        <div class="cert-icon"><i class="fa-solid fa-file-code"></i></div>
+                        <div class="cert-info">
+                            <h3>Diploma in Computer Application (DCA)</h3>
+                            <span class="issuer">SRM Infotech</span>
+                        </div>
+                    </div>
+
+                    <!-- Cert 7: Graphics O Grade -->
+                    <div class="cert-card tilt-target reveal-item">
+                        <div class="cert-icon"><i class="fa-solid fa-palette"></i></div>
+                        <div class="cert-info">
+                            <h3>Graphics 'O' Grade Obtained</h3>
+                            <span class="issuer">Completed August 2019</span>
+                        </div>
+                    </div>
+
+                    <!-- Cert 8: Generative AI Xebia -->
+                    <div class="cert-card tilt-target reveal-item">
+                        <div class="cert-icon"><i class="fa-solid fa-robot"></i></div>
+                        <div class="cert-info">
+                            <h3>Generative AI Bootcamp Certification</h3>
+                            <span class="issuer">Xebia Academy</span>
+                        </div>
+                    </div>
+
+                    <!-- Cert 9: NPTEL Registered -->
+                    <div class="cert-card tilt-target reveal-item">
+                        <div class="cert-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                        <div class="cert-info">
+                            <h3>NPTEL Certification</h3>
+                            <span class="issuer">Registered (July 20 Started)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7B. AI-DATA ANALYST & DATA SCIENCE -->
+        <section id="ai-data" class="ai-data-section section-padding">
+            <div class="container">
+                <div class="section-header reveal-item">
+                    <span class="sub-title">Specialization</span>
+                    <h2 class="section-title">AI-Data Analyst &amp; Data Science</h2>
+                    <div class="title-bar"></div>
+                </div>
+
+                <div class="ai-data-grid">
+                    <!-- Card 1: AI Data Engineering Analyst -->
+                    <div class="ai-data-card tilt-target reveal-item">
+                        <div class="ai-data-card-icon"><i class="fa-solid fa-database"></i></div>
+                        <div class="ai-data-card-info">
+                            <h3>AI - Data Engineering Analyst</h3>
+                            <span class="issuer">NASSCOM &amp; Skill India Digital Hub</span>
+                        </div>
+                        <button type="button" class="cert-view-btn" data-img="assets/certificates/ai-data-analyst.png" data-pdf="assets/certificates/AI_DATA_ANALYST.pdf" data-title="AI - Data Engineering Analyst">
+                            <i class="fa-solid fa-eye"></i> View
+                        </button>
+                    </div>
+
+                    <!-- Card 2: BCG-X Data Science -->
+                    <div class="ai-data-card tilt-target reveal-item">
+                        <div class="ai-data-card-icon"><i class="fa-solid fa-chart-line"></i></div>
+                        <div class="ai-data-card-info">
+                            <h3>Data Science Job Simulation</h3>
+                            <span class="issuer">BCG X – Forage (June 2026)</span>
+                        </div>
+                        <button type="button" class="cert-view-btn" data-img="assets/certificates/bcgx-data-science.png" data-pdf="assets/certificates/BCG-X_DATA_SCIENCE.pdf" data-title="Data Science Job Simulation">
+                            <i class="fa-solid fa-eye"></i> View
+                        </button>
+                    </div>
+
+                    <!-- Card 3: Deloitte Data Analytics -->
+                    <div class="ai-data-card tilt-target reveal-item">
+                        <div class="ai-data-card-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                        <div class="ai-data-card-info">
+                            <h3>Data Analytics Job Simulation</h3>
+                            <span class="issuer">Deloitte – Forage (June 2026)</span>
+                        </div>
+                        <button type="button" class="cert-view-btn" data-img="assets/certificates/deloitte-data-analytics.png" data-pdf="assets/certificates/DELOITTE_DATA_ANALYTICS.pdf" data-title="Data Analytics Job Simulation">
+                            <i class="fa-solid fa-eye"></i> View
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CERTIFICATE VIEW MODAL (shared by AI-Data cards) -->
+        <div class="cert-modal" id="cert-modal" aria-hidden="true">
+            <div class="cert-modal-backdrop" data-close="true"></div>
+            <div class="cert-modal-content">
+                <button type="button" class="cert-modal-close" data-close="true" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <h3 class="cert-modal-title" id="cert-modal-title">Certificate</h3>
+                <div class="cert-modal-body">
+                    <img id="cert-modal-img" src="" alt="Certificate preview">
+                </div>
+                <a id="cert-modal-download" class="btn btn-outline cert-modal-download" href="#" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-solid fa-download"></i> Open Original PDF
+                </a>
+            </div>
+        </div>
+
+        <!-- SECTION: Cybersecurity &amp; Robotics -->
+        <section id="cert-cybersecurity" class="ai-data-section section-padding">
+            <div class="container">
+                <div class="section-header reveal-item">
+                    <span class="sub-title">Credentials</span>
+                    <h2 class="section-title">Cybersecurity &amp; Robotics</h2>
+                    <div class="title-bar"></div>
+                </div>
+
+                <div class="ai-data-grid">                    <div class="ai-data-card tilt-target reveal-item">
+                        <div class="ai-data-card-icon"><i class="fa-solid fa-user-shield"></i></div>
+                        <div class="ai-data-card-info">
+                            <h3>Cyber Job Simulation</h3>
+                            <span class="issuer">Deloitte – Forage (June 2026)</span>
+                        </div>
+                        <button type="button" class="cert-view-btn" data-img="assets/certificates/deloitte-cyber.png" data-pdf="assets/certificates/deloitte-cyber.pdf" data-title="Cyber Job Simulation">
+                            <i class="fa-solid fa-eye"></i> View
+                        </button>
+                    </div>
+                    <div class="ai-data-card tilt-target reveal-item">
+                        <div class="ai-data-card-icon"><i class="fa-solid fa-robot"></i></div>
+                        <div class="ai-data-card-info">
+                            <h3>Robotics and Controls Job Simulation</h3>
+                            <span class="issuer">Johnson &amp; Johnson MedTech – Forage (June 2026)</span>
+                        </div>
+                        <button type="button" class="cert-view-btn" data-img="assets/certificates/jnj-robotics.png" data-pdf="assets/certificates/jnj-robotics.pdf" data-title="Robotics and Controls Job Simulation">
+                            <i class="fa-solid fa-eye"></i> View
+                        </button>
+                    </div>
+                    <div class="ai-data-card tilt-target reveal-item">
+                        <div class="ai-data-card-icon"><i class="fa-solid fa-fingerprint"></i></div>
+                        <div class="ai-data-card-info">
+                            <h3>Cybersecurity Analyst Job Simulation</h3>
+                            <span class="issuer">Tata – Forage (June 2026)</span>
+                        </div>
+                        <button type="button" class="cert-view-btn" data-img="assets/certificates/tata-cybersecurity.png" data-pdf="assets/certificates/tata-cybersecurity.pdf" data-title="Cybersecurity Analyst Job Simulation">
+                            <i class="fa-solid fa-eye"></i> View
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Digital Marketing -->
+        <section id="cert-digital-marketing" class="ai-data-section section-padding">
+            <div class="container">
+                <div class="section-header reveal-item">
+                    <span class="sub-title">Credentials</span>
+                    <h2 class="section-title">Digital Marketing</h2>
+                    <div class="title-bar"></div>
+                </div>
+
+                <div class="ai-data-grid">                    <div class="ai-data-card tilt-target reveal-item">
+                        <div class="ai-data-card-icon"><i class="fa-solid fa-bullhorn"></i></div>
+                        <div class="ai-data-card-info">
+                            <h3>Digital Marketing Certified</h3>
+                            <span class="issuer">HubSpot Academy</span>
+                        </div>
+                        <button type="button" class="cert-view-btn" data-img="assets/certificates/digital-marketing.png" data-pdf="assets/certificates/digital-marketing.png" data-title="Digital Marketing Certified">
+                            <i class="fa-solid fa-eye"></i> View
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Microsoft AI Professional -->
+        <section id="cert-microsoft-ai" class="ai-data-section section-padding">
+            <div class="container">
+                <div class="section-header reveal-item">
+                    <span class="sub-title">Credentials</span>
+                    <h2 class="section-title">Microsoft AI Professional</h2>
+                    <div class="title-bar"></div>
+                </div>
+
+                <div class="ai-data-grid">                    <div class="ai-data-card tilt-target reveal-item">
+                        <div class="ai-data-card-icon"><i class="fa-solid fa-brain"></i></div>
+                        <div class="ai-data-card-info">
+                            <h3>Introduction to Generative AI Studio</h3>
+                            <span class="issuer">Google Cloud Skills Boost</span>
+                        </div>
+                        <button type="button" class="cert-view-btn" data-img="assets/certificates/genai-studio-1.png" data-pdf="assets/certificates/genai-studio-1.pdf" data-title="Introduction to Generative AI Studio">
+                            <i class="fa-solid fa-eye"></i> View
+                        </button>
+                    </div>
+                    <div class="ai-data-card tilt-target reveal-item">
+                        <div class="ai-data-card-icon"><i class="fa-brands fa-microsoft"></i></div>
+                        <div class="ai-data-card-info">
+                            <h3>SOAR &ndash; AI to Acquire</h3>
+                            <span class="issuer">Microsoft &middot; Skill India (NCVET)</span>
+                        </div>
+                        <button type="button" class="cert-view-btn" data-img="assets/certificates/ms-soar-ai.png" data-pdf="assets/certificates/ms-soar-ai.pdf" data-title="SOAR &ndash; AI to Acquire">
+                            <i class="fa-solid fa-eye"></i> View
+                        </button>
+                    </div>
+                    <div class="ai-data-card tilt-target reveal-item">
+                        <div class="ai-data-card-icon"><i class="fa-brands fa-microsoft"></i></div>
+                        <div class="ai-data-card-info">
+                            <h3>Unlocking AI for Everyone (Beginner)</h3>
+                            <span class="issuer">Microsoft &middot; Skill India (NCVET)</span>
+                        </div>
+                        <button type="button" class="cert-view-btn" data-img="assets/certificates/ms-unlock-ai.png" data-pdf="assets/certificates/ms-unlock-ai.pdf" data-title="Unlocking AI for Everyone (Beginner)">
+                            <i class="fa-solid fa-eye"></i> View
+                        </button>
+                    </div>
+                    <div class="ai-data-card tilt-target reveal-item">
+                        <div class="ai-data-card-icon"><i class="fa-solid fa-people-group"></i></div>
+                        <div class="ai-data-card-info">
+                            <h3>Yuva AI for All</h3>
+                            <span class="issuer">NIELIT &middot; Skill India (NCVET)</span>
+                        </div>
+                        <button type="button" class="cert-view-btn" data-img="assets/certificates/yuva-ai-all.png" data-pdf="assets/certificates/yuva-ai-all.pdf" data-title="Yuva AI for All">
+                            <i class="fa-solid fa-eye"></i> View
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Microsoft Azure &amp; Cloud Computing -->
+        <section id="cert-azure-cloud" class="ai-data-section section-padding">
+            <div class="container">
+                <div class="section-header reveal-item">
+                    <span class="sub-title">Credentials</span>
+                    <h2 class="section-title">Microsoft Azure &amp; Cloud Computing</h2>
+                    <div class="title-bar"></div>
+                </div>
+
+                <div class="ai-data-grid">                    <div class="ai-data-card tilt-target reveal-item">
+                        <div class="ai-data-card-icon"><i class="fa-brands fa-aws"></i></div>
+                        <div class="ai-data-card-info">
+                            <h3>Getting Started with Amazon DocumentDB</h3>
+                            <span class="issuer">Amazon Web Services</span>
+                        </div>
+                        <button type="button" class="cert-view-btn" data-img="assets/certificates/amazon-documentdb.png" data-pdf="assets/certificates/amazon-documentdb.pdf" data-title="Getting Started with Amazon DocumentDB">
+                            <i class="fa-solid fa-eye"></i> View
+                        </button>
+                    </div>
+                    <div class="ai-data-card tilt-target reveal-item">
+                        <div class="ai-data-card-icon"><i class="fa-brands fa-aws"></i></div>
+                        <div class="ai-data-card-info">
+                            <h3>AWS Billing and Cost Management</h3>
+                            <span class="issuer">Amazon Web Services</span>
+                        </div>
+                        <button type="button" class="cert-view-btn" data-img="assets/certificates/aws-billing.png" data-pdf="assets/certificates/aws-billing.pdf" data-title="AWS Billing and Cost Management">
+                            <i class="fa-solid fa-eye"></i> View
+                        </button>
+                    </div>
+                    <div class="ai-data-card tilt-target reveal-item">
+                        <div class="ai-data-card-icon"><i class="fa-solid fa-cloud-bolt"></i></div>
+                        <div class="ai-data-card-info">
+                            <h3>Free Cloud Computing &amp; Edge AI</h3>
+                            <span class="issuer">upSkill Campus</span>
+                        </div>
+                        <button type="button" class="cert-view-btn" data-img="assets/certificates/cloud-computing.png" data-pdf="assets/certificates/cloud-computing.png" data-title="Free Cloud Computing &amp; Edge AI">
+                            <i class="fa-solid fa-eye"></i> View
+                        </button>
+                    </div>
+                    <div class="ai-data-card tilt-target reveal-item">
+                        <div class="ai-data-card-icon"><i class="fa-brands fa-microsoft"></i></div>
+                        <div class="ai-data-card-info">
+                            <h3>Microsoft Azure Essentials Professional Certificate</h3>
+                            <span class="issuer">Microsoft &amp; LinkedIn Learning</span>
+                        </div>
+                        <button type="button" class="cert-view-btn" data-img="assets/certificates/ms-azure-essentials.png" data-pdf="assets/certificates/ms-azure-essentials.pdf" data-title="Microsoft Azure Essentials Professional Certificate">
+                            <i class="fa-solid fa-eye"></i> View
+                        </button>
+                    </div>
+                    <div class="ai-data-card tilt-target reveal-item">
+                        <div class="ai-data-card-icon"><i class="fa-solid fa-table"></i></div>
+                        <div class="ai-data-card-info">
+                            <h3>Get Started with SQL Analytics and BI on Databricks</h3>
+                            <span class="issuer">Databricks</span>
+                        </div>
+                        <button type="button" class="cert-view-btn" data-img="assets/certificates/sql-analytics-bi.png" data-pdf="assets/certificates/sql-analytics-bi.pdf" data-title="Get Started with SQL Analytics and BI on Databricks">
+                            <i class="fa-solid fa-eye"></i> View
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Software Engineering -->
+        <section id="cert-software-engineering" class="ai-data-section section-padding">
+            <div class="container">
+                <div class="section-header reveal-item">
+                    <span class="sub-title">Credentials</span>
+                    <h2 class="section-title">Software Engineering</h2>
+                    <div class="title-bar"></div>
+                </div>
+
+                <div class="ai-data-grid">                    <div class="ai-data-card tilt-target reveal-item">
+                        <div class="ai-data-card-icon"><i class="fa-solid fa-circle-nodes"></i></div>
+                        <div class="ai-data-card-info">
+                            <h3>Software Engineering Job Simulation</h3>
+                            <span class="issuer">Quantium – Forage (June 2026)</span>
+                        </div>
+                        <button type="button" class="cert-view-btn" data-img="assets/certificates/quantium-software.png" data-pdf="assets/certificates/quantium-software.pdf" data-title="Software Engineering Job Simulation">
+                            <i class="fa-solid fa-eye"></i> View
+                        </button>
+                    </div>
+                    <div class="ai-data-card tilt-target reveal-item">
+                        <div class="ai-data-card-icon"><i class="fa-solid fa-building-columns"></i></div>
+                        <div class="ai-data-card-info">
+                            <h3>Software Engineering Job Simulation</h3>
+                            <span class="issuer">Commonwealth Bank – Forage (June 2026)</span>
+                        </div>
+                        <button type="button" class="cert-view-btn" data-img="assets/certificates/commonwealth-software.png" data-pdf="assets/certificates/commonwealth-software.pdf" data-title="Software Engineering Job Simulation">
+                            <i class="fa-solid fa-eye"></i> View
+                        </button>
+                    </div>
+                    <div class="ai-data-card tilt-target reveal-item">
+                        <div class="ai-data-card-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+                        <div class="ai-data-card-info">
+                            <h3>Advanced Software Engineering Job Simulation</h3>
+                            <span class="issuer">Walmart Global Tech – Forage (June 2026)</span>
+                        </div>
+                        <button type="button" class="cert-view-btn" data-img="assets/certificates/walmart-advanced-software.png" data-pdf="assets/certificates/walmart-advanced-software.pdf" data-title="Advanced Software Engineering Job Simulation">
+                            <i class="fa-solid fa-eye"></i> View
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Generative AI -->
+        <section id="cert-gen-ai" class="ai-data-section section-padding">
+            <div class="container">
+                <div class="section-header reveal-item">
+                    <span class="sub-title">Credentials</span>
+                    <h2 class="section-title">Generative AI</h2>
+                    <div class="title-bar"></div>
+                </div>
+
+                <div class="ai-data-grid">                    <div class="ai-data-card tilt-target reveal-item">
+                        <div class="ai-data-card-icon"><i class="fa-solid fa-brain"></i></div>
+                        <div class="ai-data-card-info">
+                            <h3>Introduction to Generative AI Studio</h3>
+                            <span class="issuer">Google Cloud Skills Boost</span>
+                        </div>
+                        <button type="button" class="cert-view-btn" data-img="assets/certificates/genai-studio-2.png" data-pdf="assets/certificates/genai-studio-2.pdf" data-title="Introduction to Generative AI Studio">
+                            <i class="fa-solid fa-eye"></i> View
+                        </button>
+                    </div>
+                    <div class="ai-data-card tilt-target reveal-item">
+                        <div class="ai-data-card-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <div class="ai-data-card-info">
+                            <h3>Prompt Engineering &amp; AI Agents – For Beginner</h3>
+                            <span class="issuer">upSkill Campus</span>
+                        </div>
+                        <button type="button" class="cert-view-btn" data-img="assets/certificates/prompt-engineer-ai.png" data-pdf="assets/certificates/prompt-engineer-ai.png" data-title="Prompt Engineering &amp; AI Agents – For Beginner">
+                            <i class="fa-solid fa-eye"></i> View
+                        </button>
+                    </div>
+                    <div class="ai-data-card tilt-target reveal-item">
+                        <div class="ai-data-card-icon"><i class="fa-solid fa-chart-line"></i></div>
+                        <div class="ai-data-card-info">
+                            <h3>GenAI Powered Data Analytics Job Simulation</h3>
+                            <span class="issuer">Tata – Forage (June 2026)</span>
+                        </div>
+                        <button type="button" class="cert-view-btn" data-img="assets/certificates/tata-genai-analytics.png" data-pdf="assets/certificates/tata-genai-analytics.pdf" data-title="GenAI Powered Data Analytics Job Simulation">
+                            <i class="fa-solid fa-eye"></i> View
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. VIRTUAL EXPERIENCE -->
+        <section id="experience" class="experience-section section-padding">
+            <div class="container">
+                <div class="section-header reveal-item">
+                    <span class="sub-title">Job Simulations</span>
+                    <h2 class="section-title">Virtual Experience</h2>
+                    <div class="title-bar"></div>
+                </div>
+                
+                <div class="experience-timeline">
+                    <!-- Experience 1 -->
+                    <div class="exp-card tilt-target reveal-item">
+                        <div class="exp-header-info">
+                            <span class="exp-date">June 2026</span>
+                            <div class="exp-badge"><i class="fa-solid fa-shield-halved"></i></div>
+                        </div>
+                        <div class="exp-content">
+                            <h3>Cybersecurity Analyst Job Simulation</h3>
+                            <h4 class="company-name">Tata – Forage</h4>
+                            <p class="exp-desc">Conducted risk analysis assessments, identified network vulnerabilities, evaluated firewall security measures, and drafted cyber threat defense briefs.</p>
+                        </div>
+                    </div>
+
+                    <!-- Experience 2 -->
+                    <div class="exp-card tilt-target reveal-item">
+                        <div class="exp-header-info">
+                            <span class="exp-date">June 2026</span>
+                            <div class="exp-badge"><i class="fa-solid fa-fingerprint"></i></div>
+                        </div>
+                        <div class="exp-content">
+                            <h3>Deloitte Australia Cyber Job Simulation</h3>
+                            <h4 class="company-name">Deloitte – Forage</h4>
+                            <p class="exp-desc">Participated in simulated threat modeling, analyzed forensic network traffic files, and configured encryption protocols to protect critical database architectures.</p>
+                        </div>
+                    </div>
+
+                    <!-- Experience 3 -->
+                    <div class="exp-card tilt-target reveal-item">
+                        <div class="exp-header-info">
+                            <span class="exp-date">June 2026</span>
+                            <div class="exp-badge"><i class="fa-solid fa-robot"></i></div>
+                        </div>
+                        <div class="exp-content">
+                            <h3>MedTech Robotics and Control Job Simulation</h3>
+                            <h4 class="company-name">Johnson & Johnson – Forage</h4>
+                            <p class="exp-desc">Modeled controller interfaces, mapped path-following loops for robotic units, and checked simulation frameworks in medical instrumentation structures.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. ACHIEVEMENTS & LEADERSHIP -->
+        <section id="achievements" class="achievements-section section-padding">
+            <div class="container">
+                <div class="section-header reveal-item">
+                    <span class="sub-title">Highlights</span>
+                    <h2 class="section-title">Achievements & Leadership</h2>
+                    <div class="title-bar"></div>
+                </div>
+                
+                <div class="achievements-grid">
+                    <!-- Achievement 1 -->
+                    <div class="achievement-card tilt-target reveal-item">
+                        <div class="badge-glow"></div>
+                        <div class="achievement-icon icon-gold"><i class="fa-solid fa-trophy"></i></div>
+                        <h3>Winner - Paper Presentation</h3>
+                        <p class="event-name">NANO AGRI</p>
+                        <p class="achievement-desc">Presented research on agricultural engineering solutions, winning top prize for innovation and clarity.</p>
+                    </div>
+
+                    <!-- Achievement 2 -->
+                    <div class="achievement-card tilt-target reveal-item">
+                        <div class="badge-glow"></div>
+                        <div class="achievement-icon icon-silver"><i class="fa-solid fa-medal"></i></div>
+                        <h3>2nd Prize - Paper Presentation</h3>
+                        <p class="event-name">Intellectra 2K26</p>
+                        <p class="achievement-desc">Awarded runner-up for presenting software systems development concepts to technical judging panels.</p>
+                    </div>
+
+                    <!-- Achievement 3 -->
+                    <div class="achievement-card tilt-target reveal-item">
+                        <div class="badge-glow"></div>
+                        <div class="achievement-icon icon-cyan"><i class="fa-solid fa-terminal"></i></div>
+                        <h3>Hackathon Finalist</h3>
+                        <p class="event-name">XE-Conclave</p>
+                        <p class="achievement-desc">Collaborated in rapid software design loops, engineering functional solutions for complex problem domains.</p>
+                    </div>
+
+                    <!-- Achievement 4 -->
+                    <div class="achievement-card tilt-target reveal-item">
+                        <div class="badge-glow"></div>
+                        <div class="achievement-icon icon-purple"><i class="fa-solid fa-users"></i></div>
+                        <h3>Class Representative (CR)</h3>
+                        <p class="event-name">Takshashila University</p>
+                        <p class="achievement-desc">Coordinated student-faculty channels, scheduled resources, led student teams, and managed academic events.</p>
+                    </div>
+                </div>
+                
+                <!-- Summary of Soft Skills -->
+                <div class="soft-skills-container reveal-item">
+                    <h3>Core Professional Traits</h3>
+                    <div class="tags-container">
+                        <span class="skill-tag">Leadership</span>
+                        <span class="skill-tag">Teamwork</span>
+                        <span class="skill-tag">Communication</span>
+                        <span class="skill-tag">Problem Solving</span>
+                        <span class="skill-tag">Critical Thinking</span>
+                        <span class="skill-tag">Time Management</span>
+                        <span class="skill-tag">Adaptability</span>
+                        <span class="skill-tag">Tamil (Native)</span>
+                        <span class="skill-tag">English (Professional)</span>
+                        <span class="skill-tag">Telugu (Conversational)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. CONTACT SECTION -->
+        <section id="contact" class="contact-section section-padding">
+            <div class="contact-glow"></div>
+            <div class="container">
+                <div class="section-header reveal-item">
+                    <span class="sub-title">Get In Touch</span>
+                    <h2 class="section-title">Contact</h2>
+                    <div class="title-bar"></div>
+                </div>
+                
+                <div class="contact-grid">
+                    <!-- Contact Cards -->
+                    <div class="contact-info-col reveal-item">
+                        <h3 class="contact-subtitle">Let's Connect</h3>
+                        <p class="contact-description">I am currently looking for Software Development / Cloud-AI internships. If you have any opportunities or just want to connect, feel free to reach out!</p>
+                        
+                        <div class="contact-cards">
+                            <a href="mailto:vmanoj1327@gmail.com" class="info-card tilt-target">
+                                <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+                                <div class="info-details">
+                                    <span>Email Me</span>
+                                    <p>vmanoj1327@gmail.com</p>
+                                </div>
+                            </a>
+                            <a href="tel:+919597728364" class="info-card tilt-target">
+                                <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+                                <div class="info-details">
+                                    <span>Call Me</span>
+                                    <p>+91 9597728364</p>
+                                </div>
+                            </a>
+                            <div class="info-card tilt-target">
+                                <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                                <div class="info-details">
+                                    <span>Location</span>
+                                    <p>Vandavasi, Tamil Nadu, India</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Form -->
+                    <div class="contact-form-col tilt-target reveal-item">
+                        <form id="portfolio-contact-form" class="contact-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="form-name">Full Name</label>
+                                    <input type="text" id="form-name" placeholder="John Doe" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="form-email">Email Address</label>
+                                    <input type="email" id="form-email" placeholder="john@example.com" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="form-subject">Subject</label>
+                                <input type="text" id="form-subject" placeholder="Internship Opportunity / Inquiry" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="form-message">Message</label>
+                                <textarea id="form-message" rows="5" placeholder="Write your message details here..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-submit">
+                                <span class="btn-text">Send Message</span>
+                                <span class="btn-icon"><i class="fa-solid fa-paper-plane"></i></span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 11. FOOTER -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-left">
+                <a href="#hero" class="brand-logo footer-logo">
+                    <svg viewBox="0 0 100 100" width="30" height="30">
+                        <polygon points="50,5 90,25 90,75 50,95 10,75 10,25" fill="none" stroke="#06B6D4" stroke-width="5"></polygon>
+                        <path d="M30,60 L30,40 L45,52 L50,47 L55,52 L70,40 L70,60" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M40,65 L50,75 L60,65" fill="none" stroke="#06B6D4" stroke-width="6" stroke-linecap="round"></path>
+                    </svg>
+                    <span>MANOJ V</span>
+                </a>
+                <p class="footer-tagline">Designed and Developed by Manoj V</p>
+            </div>
+            
+            <div class="footer-right">
+                <div class="footer-socials">
+                    <a href="https://github.com/vmanoj1327" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://linkedin.com/in/manoj-v-bbb94432b" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="mailto:vmanoj1327@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+                </div>
+                <p class="footer-copyright">&copy; 2026 Manoj V. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SUCCESS TOAST NOTIFICATION -->
+    <div class="toast" id="contact-success-toast">
+        <div class="toast-content">
+            <i class="fa-solid fa-circle-check toast-icon"></i>
+            <div class="toast-details">
+                <h4>Message Sent!</h4>
+                <p>Thank you. Manoj will get back to you shortly.</p>
+            </div>
+        </div>
+        <button class="toast-close" onclick="closeToast()">&times;</button>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+
+    <!-- AI-Data Certificates: View Modal Logic -->
+    <script>
+        (function () {
+            var modal = document.getElementById('cert-modal');
+            var modalImg = document.getElementById('cert-modal-img');
+            var modalTitle = document.getElementById('cert-modal-title');
+            var modalDownload = document.getElementById('cert-modal-download');
+            var viewButtons = document.querySelectorAll('.cert-view-btn');
+            var lastFocused = null;
+
+            function openModal(btn) {
+                var imgSrc = btn.getAttribute('data-img');
+                var pdfSrc = btn.getAttribute('data-pdf');
+                var title = btn.getAttribute('data-title');
+
+                modalImg.src = imgSrc;
+                modalImg.alt = title + ' certificate preview';
+                modalTitle.textContent = title;
+                modalDownload.href = pdfSrc;
+
+                lastFocused = document.activeElement;
+                modal.classList.add('active');
+                modal.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal() {
+                modal.classList.remove('active');
+                modal.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+                if (lastFocused) { lastFocused.focus(); }
+            }
+
+            viewButtons.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    openModal(btn);
+                });
+            });
+
+            modal.querySelectorAll('[data-close]').forEach(function (el) {
+                el.addEventListener('click', closeModal);
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && modal.classList.contains('active')) {
+                    closeModal();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
